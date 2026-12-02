@@ -1,0 +1,8 @@
+numpy
+pandas
+torch
+transformers
+matplotlib
+# for the notebook only
+# chronos-forecasting
+# xgboost
