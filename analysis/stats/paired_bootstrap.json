@@ -1,0 +1,618 @@
+{
+ "full": {
+  "models": {
+   "Proposed": {
+    "n_seeds": 2,
+    "SOH_R2": 0.8801,
+    "SOH_R2_CI": [
+     0.801,
+     0.946
+    ],
+    "SOH_MAE": 1.896,
+    "RUL_R2": 0.8483,
+    "RUL_R2_CI": [
+     0.789,
+     0.899
+    ],
+    "RUL_MAE": 185.98
+   },
+   "Without Chronos": {
+    "n_seeds": 3,
+    "SOH_R2": 0.8903,
+    "SOH_R2_CI": [
+     0.784,
+     0.966
+    ],
+    "SOH_MAE": 1.604,
+    "RUL_R2": 0.8739,
+    "RUL_R2_CI": [
+     0.804,
+     0.923
+    ],
+    "RUL_MAE": 165.03
+   },
+   "Random-init Chronos": {
+    "n_seeds": 3,
+    "SOH_R2": 0.8676,
+    "SOH_R2_CI": [
+     0.771,
+     0.944
+    ],
+    "SOH_MAE": 1.911,
+    "RUL_R2": 0.8486,
+    "RUL_R2_CI": [
+     0.773,
+     0.906
+    ],
+    "RUL_MAE": 184.01
+   },
+   "Chronos only": {
+    "n_seeds": 3,
+    "SOH_R2": 0.9468,
+    "SOH_R2_CI": [
+     0.912,
+     0.976
+    ],
+    "SOH_MAE": 1.265,
+    "RUL_R2": 0.8402,
+    "RUL_R2_CI": [
+     0.743,
+     0.903
+    ],
+    "RUL_MAE": 185.08
+   },
+   "LSTM": {
+    "n_seeds": 3,
+    "SOH_R2": 0.9225,
+    "SOH_R2_CI": [
+     0.847,
+     0.974
+    ],
+    "SOH_MAE": 1.436,
+    "RUL_R2": 0.9053,
+    "RUL_R2_CI": [
+     0.848,
+     0.94
+    ],
+    "RUL_MAE": 139.92
+   },
+   "1D-CNN": {
+    "n_seeds": 3,
+    "SOH_R2": 0.9022,
+    "SOH_R2_CI": [
+     0.818,
+     0.966
+    ],
+    "SOH_MAE": 1.572,
+    "RUL_R2": 0.8815,
+    "RUL_R2_CI": [
+     0.82,
+     0.931
+    ],
+    "RUL_MAE": 151.72
+   },
+   "XGBoost": {
+    "n_seeds": 1,
+    "SOH_R2": 0.9726,
+    "SOH_R2_CI": [
+     0.945,
+     0.993
+    ],
+    "SOH_MAE": 0.84,
+    "RUL_R2": 0.9037,
+    "RUL_R2_CI": [
+     0.813,
+     0.95
+    ],
+    "RUL_MAE": 127.78
+   },
+   "Ridge": {
+    "n_seeds": 1,
+    "SOH_R2": 0.9733,
+    "SOH_R2_CI": [
+     0.957,
+     0.988
+    ],
+    "SOH_MAE": 0.982,
+    "RUL_R2": 0.8989,
+    "RUL_R2_CI": [
+     0.853,
+     0.923
+    ],
+    "RUL_MAE": 152.84
+   }
+  },
+  "pairs": {
+   "Proposed vs Without Chronos": {
+    "SOH": {
+     "dR2": -0.0102,
+     "dR2_CI": [
+      -0.034,
+      0.021
+     ],
+     "p_proposed_better_R2": 0.224,
+     "dMAE_CI": [
+      -0.013,
+      0.539
+     ]
+    },
+    "RUL": {
+     "dR2": -0.0256,
+     "dR2_CI": [
+      -0.053,
+      0.003
+     ],
+     "p_proposed_better_R2": 0.047,
+     "dMAE_CI": [
+      -1.664,
+      46.953
+     ]
+    }
+   },
+   "Proposed vs Random-init Chronos": {
+    "SOH": {
+     "dR2": 0.0125,
+     "dR2_CI": [
+      -0.001,
+      0.029
+     ],
+     "p_proposed_better_R2": 0.949,
+     "dMAE_CI": [
+      -0.123,
+      0.084
+     ]
+    },
+    "RUL": {
+     "dR2": -0.0003,
+     "dR2_CI": [
+      -0.023,
+      0.026
+     ],
+     "p_proposed_better_R2": 0.518,
+     "dMAE_CI": [
+      -11.936,
+      17.667
+     ]
+    }
+   },
+   "Proposed vs Chronos only": {
+    "SOH": {
+     "dR2": -0.0667,
+     "dR2_CI": [
+      -0.124,
+      -0.008
+     ],
+     "p_proposed_better_R2": 0.011,
+     "dMAE_CI": [
+      0.096,
+      1.113
+     ]
+    },
+    "RUL": {
+     "dR2": 0.0081,
+     "dR2_CI": [
+      -0.045,
+      0.084
+     ],
+     "p_proposed_better_R2": 0.599,
+     "dMAE_CI": [
+      -39.275,
+      37.106
+     ]
+    }
+   },
+   "Proposed vs LSTM": {
+    "SOH": {
+     "dR2": -0.0424,
+     "dR2_CI": [
+      -0.067,
+      -0.015
+     ],
+     "p_proposed_better_R2": 0.001,
+     "dMAE_CI": [
+      0.095,
+      0.796
+     ]
+    },
+    "RUL": {
+     "dR2": -0.057,
+     "dR2_CI": [
+      -0.105,
+      -0.008
+     ],
+     "p_proposed_better_R2": 0.013,
+     "dMAE_CI": [
+      7.126,
+      86.312
+     ]
+    }
+   },
+   "Proposed vs 1D-CNN": {
+    "SOH": {
+     "dR2": -0.0221,
+     "dR2_CI": [
+      -0.039,
+      -0.006
+     ],
+     "p_proposed_better_R2": 0.006,
+     "dMAE_CI": [
+      0.079,
+      0.542
+     ]
+    },
+    "RUL": {
+     "dR2": -0.0332,
+     "dR2_CI": [
+      -0.081,
+      0.009
+     ],
+     "p_proposed_better_R2": 0.075,
+     "dMAE_CI": [
+      2.653,
+      67.503
+     ]
+    }
+   },
+   "Proposed vs XGBoost": {
+    "SOH": {
+     "dR2": -0.0925,
+     "dR2_CI": [
+      -0.151,
+      -0.039
+     ],
+     "p_proposed_better_R2": 0.0,
+     "dMAE_CI": [
+      0.624,
+      1.519
+     ]
+    },
+    "RUL": {
+     "dR2": -0.0554,
+     "dR2_CI": [
+      -0.114,
+      0.024
+     ],
+     "p_proposed_better_R2": 0.075,
+     "dMAE_CI": [
+      1.369,
+      106.551
+     ]
+    }
+   },
+   "Proposed vs Ridge": {
+    "SOH": {
+     "dR2": -0.0932,
+     "dR2_CI": [
+      -0.162,
+      -0.032
+     ],
+     "p_proposed_better_R2": 0.0,
+     "dMAE_CI": [
+      0.388,
+      1.446
+     ]
+    },
+    "RUL": {
+     "dR2": -0.0506,
+     "dR2_CI": [
+      -0.109,
+      0.014
+     ],
+     "p_proposed_better_R2": 0.056,
+     "dMAE_CI": [
+      -15.318,
+      80.043
+     ]
+    }
+   }
+  }
+ },
+ "vi": {
+  "models": {
+   "LSTM": {
+    "n_seeds": 3,
+    "SOH_R2": 0.431,
+    "SOH_R2_CI": [
+     0.233,
+     0.572
+    ],
+    "SOH_MAE": 4.487,
+    "RUL_R2": 0.3757,
+    "RUL_R2_CI": [
+     0.177,
+     0.545
+    ],
+    "RUL_MAE": 373.82
+   },
+   "1D-CNN": {
+    "n_seeds": 3,
+    "SOH_R2": 0.7024,
+    "SOH_R2_CI": [
+     0.499,
+     0.868
+    ],
+    "SOH_MAE": 2.993,
+    "RUL_R2": 0.6545,
+    "RUL_R2_CI": [
+     0.477,
+     0.837
+    ],
+    "RUL_MAE": 239.31
+   },
+   "Proposed": {
+    "n_seeds": 3,
+    "SOH_R2": 0.8897,
+    "SOH_R2_CI": [
+     0.836,
+     0.93
+    ],
+    "SOH_MAE": 2.01,
+    "RUL_R2": 0.8857,
+    "RUL_R2_CI": [
+     0.818,
+     0.951
+    ],
+    "RUL_MAE": 137.66
+   },
+   "Proposed without Chronos": {
+    "n_seeds": 3,
+    "SOH_R2": 0.8448,
+    "SOH_R2_CI": [
+     0.754,
+     0.919
+    ],
+    "SOH_MAE": 2.241,
+    "RUL_R2": 0.7615,
+    "RUL_R2_CI": [
+     0.616,
+     0.896
+    ],
+    "RUL_MAE": 192.39
+   },
+   "Proposed with random-init Chronos": {
+    "n_seeds": 3,
+    "SOH_R2": 0.8986,
+    "SOH_R2_CI": [
+     0.85,
+     0.938
+    ],
+    "SOH_MAE": 1.869,
+    "RUL_R2": 0.8251,
+    "RUL_R2_CI": [
+     0.741,
+     0.911
+    ],
+    "RUL_MAE": 164.71
+   },
+   "XGBoost (53 V/I features)": {
+    "n_seeds": 1,
+    "SOH_R2": 0.8936,
+    "SOH_R2_CI": [
+     0.825,
+     0.946
+    ],
+    "SOH_MAE": 1.717,
+    "RUL_R2": 0.8148,
+    "RUL_R2_CI": [
+     0.721,
+     0.887
+    ],
+    "RUL_MAE": 202.96
+   },
+   "Ridge (53 V/I features)": {
+    "n_seeds": 1,
+    "SOH_R2": 0.6938,
+    "SOH_R2_CI": [
+     0.452,
+     0.876
+    ],
+    "SOH_MAE": 3.15,
+    "RUL_R2": 0.6131,
+    "RUL_R2_CI": [
+     0.357,
+     0.806
+    ],
+    "RUL_MAE": 288.15
+   },
+   "XGBoost (12 statistics)": {
+    "n_seeds": 1,
+    "SOH_R2": 0.4199,
+    "SOH_R2_CI": [
+     0.075,
+     0.683
+    ],
+    "SOH_MAE": 4.182,
+    "RUL_R2": 0.2881,
+    "RUL_R2_CI": [
+     -0.114,
+     0.571
+    ],
+    "RUL_MAE": 381.48
+   }
+  },
+  "pairs": {
+   "Proposed vs LSTM": {
+    "SOH": {
+     "dR2": 0.4587,
+     "dR2_CI": [
+      0.334,
+      0.613
+     ],
+     "p_proposed_better_R2": 1.0,
+     "dMAE_CI": [
+      -3.088,
+      -1.905
+     ]
+    },
+    "RUL": {
+     "dR2": 0.51,
+     "dR2_CI": [
+      0.397,
+      0.644
+     ],
+     "p_proposed_better_R2": 1.0,
+     "dMAE_CI": [
+      -265.546,
+      -205.63
+     ]
+    }
+   },
+   "Proposed vs 1D-CNN": {
+    "SOH": {
+     "dR2": 0.1873,
+     "dR2_CI": [
+      0.045,
+      0.368
+     ],
+     "p_proposed_better_R2": 0.999,
+     "dMAE_CI": [
+      -1.733,
+      -0.262
+     ]
+    },
+    "RUL": {
+     "dR2": 0.2312,
+     "dR2_CI": [
+      0.107,
+      0.346
+     ],
+     "p_proposed_better_R2": 1.0,
+     "dMAE_CI": [
+      -153.372,
+      -46.466
+     ]
+    }
+   },
+   "Proposed vs Proposed without Chronos": {
+    "SOH": {
+     "dR2": 0.0449,
+     "dR2_CI": [
+      -0.006,
+      0.104
+     ],
+     "p_proposed_better_R2": 0.954,
+     "dMAE_CI": [
+      -0.712,
+      0.203
+     ]
+    },
+    "RUL": {
+     "dR2": 0.1242,
+     "dR2_CI": [
+      0.047,
+      0.205
+     ],
+     "p_proposed_better_R2": 1.0,
+     "dMAE_CI": [
+      -82.595,
+      -24.23
+     ]
+    }
+   },
+   "Proposed vs Proposed with random-init Chronos": {
+    "SOH": {
+     "dR2": -0.0089,
+     "dR2_CI": [
+      -0.043,
+      0.032
+     ],
+     "p_proposed_better_R2": 0.334,
+     "dMAE_CI": [
+      -0.326,
+      0.549
+     ]
+    },
+    "RUL": {
+     "dR2": 0.0606,
+     "dR2_CI": [
+      0.029,
+      0.089
+     ],
+     "p_proposed_better_R2": 1.0,
+     "dMAE_CI": [
+      -50.371,
+      -0.866
+     ]
+    }
+   },
+   "Proposed vs XGBoost (53 V/I features)": {
+    "SOH": {
+     "dR2": -0.0039,
+     "dR2_CI": [
+      -0.078,
+      0.069
+     ],
+     "p_proposed_better_R2": 0.463,
+     "dMAE_CI": [
+      -0.18,
+      0.856
+     ]
+    },
+    "RUL": {
+     "dR2": 0.0709,
+     "dR2_CI": [
+      -0.039,
+      0.202
+     ],
+     "p_proposed_better_R2": 0.891,
+     "dMAE_CI": [
+      -137.67,
+      6.371
+     ]
+    }
+   },
+   "Proposed vs Ridge (53 V/I features)": {
+    "SOH": {
+     "dR2": 0.1959,
+     "dR2_CI": [
+      0.035,
+      0.437
+     ],
+     "p_proposed_better_R2": 0.998,
+     "dMAE_CI": [
+      -2.255,
+      -0.158
+     ]
+    },
+    "RUL": {
+     "dR2": 0.2726,
+     "dR2_CI": [
+      0.078,
+      0.54
+     ],
+     "p_proposed_better_R2": 1.0,
+     "dMAE_CI": [
+      -246.322,
+      -63.842
+     ]
+    }
+   },
+   "Proposed vs XGBoost (12 statistics)": {
+    "SOH": {
+     "dR2": 0.4698,
+     "dR2_CI": [
+      0.235,
+      0.765
+     ],
+     "p_proposed_better_R2": 1.0,
+     "dMAE_CI": [
+      -3.267,
+      -1.228
+     ]
+    },
+    "RUL": {
+     "dR2": 0.5976,
+     "dR2_CI": [
+      0.33,
+      0.988
+     ],
+     "p_proposed_better_R2": 1.0,
+     "dMAE_CI": [
+      -328.345,
+      -166.212
+     ]
+    }
+   }
+  }
+ }
+}

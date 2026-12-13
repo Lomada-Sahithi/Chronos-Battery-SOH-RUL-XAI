@@ -1,0 +1,158 @@
+{
+ "Proposed": {
+  "SOH": {
+   "shares": {
+    "Current": 28.4,
+    "Voltage": 10.2,
+    "Capacity": 18.1,
+    "Time": 43.3
+   },
+   "ci_low": [
+    23.6,
+    8.3,
+    15.4,
+    35.2
+   ],
+   "ci_high": [
+    33.2,
+    12.2,
+    20.5,
+    52.1
+   ],
+   "time_plus_current": 71.8,
+   "tc_ci": [
+    67.5,
+    76.0
+   ]
+  },
+  "RUL": {
+   "shares": {
+    "Current": 39.0,
+    "Voltage": 7.8,
+    "Capacity": 16.6,
+    "Time": 36.6
+   },
+   "ci_low": [
+    33.5,
+    6.7,
+    14.9,
+    30.7
+   ],
+   "ci_high": [
+    43.3,
+    8.9,
+    18.2,
+    43.9
+   ],
+   "time_plus_current": 75.6,
+   "tc_ci": [
+    73.5,
+    78.1
+   ]
+  }
+ },
+ "LSTM": {
+  "SOH": {
+   "shares": {
+    "Current": 35.0,
+    "Voltage": 11.6,
+    "Capacity": 29.3,
+    "Time": 24.1
+   },
+   "ci_low": [
+    32.4,
+    10.4,
+    26.1,
+    21.1
+   ],
+   "ci_high": [
+    37.4,
+    12.8,
+    32.1,
+    27.3
+   ],
+   "time_plus_current": 59.1,
+   "tc_ci": [
+    56.1,
+    62.5
+   ]
+  },
+  "RUL": {
+   "shares": {
+    "Current": 42.1,
+    "Voltage": 7.0,
+    "Capacity": 23.5,
+    "Time": 27.4
+   },
+   "ci_low": [
+    39.9,
+    6.2,
+    21.1,
+    25.3
+   ],
+   "ci_high": [
+    44.0,
+    7.9,
+    26.0,
+    29.4
+   ],
+   "time_plus_current": 69.5,
+   "tc_ci": [
+    66.9,
+    71.9
+   ]
+  }
+ },
+ "1D-CNN": {
+  "SOH": {
+   "shares": {
+    "Current": 38.4,
+    "Voltage": 7.7,
+    "Capacity": 14.5,
+    "Time": 39.4
+   },
+   "ci_low": [
+    35.5,
+    6.3,
+    12.3,
+    34.0
+   ],
+   "ci_high": [
+    41.4,
+    8.9,
+    16.7,
+    45.2
+   ],
+   "time_plus_current": 77.8,
+   "tc_ci": [
+    74.7,
+    81.2
+   ]
+  },
+  "RUL": {
+   "shares": {
+    "Current": 44.0,
+    "Voltage": 7.4,
+    "Capacity": 10.2,
+    "Time": 38.5
+   },
+   "ci_low": [
+    41.7,
+    6.3,
+    9.0,
+    35.1
+   ],
+   "ci_high": [
+    46.1,
+    8.6,
+    11.5,
+    41.7
+   ],
+   "time_plus_current": 82.4,
+   "tc_ci": [
+    80.7,
+    84.1
+   ]
+  }
+ }
+}

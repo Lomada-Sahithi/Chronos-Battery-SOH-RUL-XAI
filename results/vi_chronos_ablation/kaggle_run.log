@@ -1,0 +1,52 @@
+[{"stream_name":"stderr","time":6.906855897,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.906892444,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.903140563,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.903173187,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.903176825,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.903179541,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.493053653,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.493106423,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.493115024,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.493118998,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":41.344787659,"data":"HUST data: /kaggle/input/datasets/lsahithi/hust-dataset | GPU: Tesla T4\n"}
+,{"stream_name":"stderr","time":41.58429681,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":41.58432151,"data":"\n"}
+,{"stream_name":"stderr","time":41.584326618,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":41.635846555,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":41.635865792,"data":"\n"}
+,{"stream_name":"stderr","time":41.635869749,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":284.911979103,"data":" train: (97983, 256, 4)\n"}
+,{"stream_name":"stdout","time":339.984650993,"data":" val: (22991, 256, 4)\n"}
+,{"stream_name":"stdout","time":400.378400024,"data":" test: (25148, 256, 4)\n"}
+,{"stream_name":"stdout","time":400.395002124,"data":"Data built in 357s\n"}
+,{"stream_name":"stdout","time":530.499918283,"data":"   VI_rand/train: encoded (487s)\n"}
+,{"stream_name":"stdout","time":559.851883689,"data":"   VI_rand/val: encoded (516s)\n"}
+,{"stream_name":"stdout","time":590.426436422,"data":"   VI_rand/test: encoded (547s)\n"}
+,{"stream_name":"stdout","time":1121.907346433,"data":"E1_VI        NoChronos      seed 0 | SOH R2=0.8415 MAE=2.304 | RUL R2=0.7394 MAE=222.66 | 13 ep | 8.8 min\n"}
+,{"stream_name":"stdout","time":1867.954260349,"data":"E1_VI        RandomInitChronos seed 0 | SOH R2=0.9282 MAE=1.626 | RUL R2=0.8300 MAE=153.33 | 20 ep | 12.4 min\n"}
+,{"stream_name":"stdout","time":2239.461118584,"data":"E1_VI        NoChronos      seed 1 | SOH R2=0.6195 MAE=3.364 | RUL R2=0.5662 MAE=280.23 | 10 ep | 6.2 min\n"}
+,{"stream_name":"stdout","time":2686.263128148,"data":"E1_VI        RandomInitChronos seed 1 | SOH R2=0.7656 MAE=2.933 | RUL R2=0.5971 MAE=294.36 | 12 ep | 7.4 min\n"}
+,{"stream_name":"stdout","time":3419.518798457,"data":"E1_VI        NoChronos      seed 2 | SOH R2=0.9353 MAE=1.525 | RUL R2=0.8038 MAE=169.60 | 20 ep | 12.2 min\n"}
+,{"stream_name":"stdout","time":3821.200849883,"data":"E1_VI        RandomInitChronos seed 2 | SOH R2=0.7901 MAE=2.628 | RUL R2=0.7289 MAE=206.01 | 11 ep | 6.7 min\n"}
+,{"stream_name":"stdout","time":3821.256117701,"data":"experiment             model seed  SOH_R2  SOH_MAE  SOH_RMSE  RUL_R2  RUL_MAE  RUL_RMSE  epochs  minutes\n"}
+,{"stream_name":"stdout","time":3821.256144604,"data":"     E1_VI         NoChronos    0  0.8415   2.3037    2.9171  0.7394 222.6596  302.5782    13.0      8.8\n"}
+,{"stream_name":"stdout","time":3821.256151025,"data":"     E1_VI RandomInitChronos    0  0.9282   1.6259    1.9634  0.8300 153.3346  244.3811    20.0     12.4\n"}
+,{"stream_name":"stdout","time":3821.256155706,"data":"     E1_VI         NoChronos    1  0.6195   3.3640    4.5196  0.5662 280.2318  390.3817    10.0      6.2\n"}
+,{"stream_name":"stdout","time":3821.25616064,"data":"     E1_VI RandomInitChronos    1  0.7656   2.9335    3.5469  0.5971 294.3646  376.2021    12.0      7.4\n"}
+,{"stream_name":"stdout","time":3821.25616596,"data":"     E1_VI         NoChronos    2  0.9353   1.5251    1.8631  0.8038 169.5962  262.5279    20.0     12.2\n"}
+,{"stream_name":"stdout","time":3821.256170546,"data":"     E1_VI RandomInitChronos    2  0.7901   2.6284    3.3564  0.7289 206.0147  308.6298    11.0      6.7\n"}
+,{"stream_name":"stdout","time":3821.256175598,"data":"                              SOH_R2         SOH_MAE          RUL_R2           RUL_MAE         \n"}
+,{"stream_name":"stdout","time":3821.256180331,"data":"                                mean     std    mean     std    mean     std      mean      std\n"}
+,{"stream_name":"stdout","time":3821.256184875,"data":"experiment model                                                                               \n"}
+,{"stream_name":"stdout","time":3821.25618946,"data":"E1_VI      NoChronos          0.7988  0.1622  2.3976  0.9231  0.7031  0.1229  224.1625  55.3331\n"}
+,{"stream_name":"stdout","time":3821.256201773,"data":"           RandomInitChronos  0.8280  0.0876  2.3959  0.6841  0.7187  0.1168  217.9046  71.2629\n"}
+,{"stream_name":"stdout","time":3821.256206377,"data":"C12b COMPLETE\n"}
+,{"stream_name":"stderr","time":3827.459622539,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3827.459654641,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3827.665508942,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3827.665536287,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3828.607700928,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3828.687849259,"data":"[NbConvertApp] Writing 81239 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3831.224457883,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3831.970853707,"data":"[NbConvertApp] Writing 433077 bytes to __results__.html\n"}
+]
