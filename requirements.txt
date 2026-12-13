@@ -3,6 +3,7 @@ pandas
 torch
 transformers
 matplotlib
+scikit-learn
+xgboost
 # for the notebook only
 # chronos-forecasting
-# xgboost

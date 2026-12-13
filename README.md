@@ -9,17 +9,19 @@ The model combines a frozen Chronos-T5-Tiny encoder (used on the capacity curve 
 
 ## Data
 
-HUST battery dataset (77 LFP cells): <https://data.mendeley.com/datasets/nsc7hnsg4s/2>.
+HUST battery dataset (77 LiFePO₄/graphite cells, 1.1 Ah nominal capacity): <https://data.mendeley.com/datasets/nsc7hnsg4s/2> (DOI 10.17632/nsc7hnsg4s.2; Ma et al., Energy Environ. Sci. 15 (2022) 4083–4094).
 The dataset is not redistributed here. Download it and point `HUST_DATA` to the folder that contains the `*.pkl` files (`nsc7hnsg4s-2/our_data/our_data`).
 
 - **SOH** = min(Q(t) / Q(first cycle) × 100, 100).
-- **RUL** = the dataset's `rul` field. This is the number of cycles to the **last recorded cycle** of the cell (RUL = 1 there), not to an 80% threshold. The last recorded SOH is 71.4–76.0%.
+- **RUL** = the dataset's `rul` field: the number of cycles to the **last recorded cycle** of the cell (RUL = 1 there). Every test ended when the discharge capacity reached 880 mAh (880.0–880.8 mAh in all 77 cells), i.e. **80% of the nominal 1.1 Ah**, so this is RUL to 80% of nominal capacity. Relative to the first measured capacity the last cycle is at 71.4–76.0% SOH; in the test cells SOH first falls below 80% of the first-cycle capacity 148–406 cycles (median 187) before the last cycle.
+- **Discharge protocols**: each cell has its own protocol (three constant-current stages at 1C–5C switching after about 420, 640 and 860 mAh of discharged capacity, then 2C to the cut-off). No two cells share a protocol, so the battery-level split also holds out the test protocols (paper Table A.6; `analysis/protocol_checks/protocols.json`).
 - **Input**: discharge segment of each cycle (current, voltage, capacity, time), linearly resampled to 256 points and z-scored with training-set statistics.
 
 ## Split and seeds
 
 - `splits/battery_split.csv`: battery-level split, with 53 training, 11 validation and 13 test cells (97,983 / 22,991 / 25,148 cycles). No cell appears in more than one set.
-- Seeds for the three-seed Chronos ablation (Table 3): **0, 1, 2** (notebook cell "REVISION C10"). The other models and ablations are single runs.
+- Seeds **0, 1, 2** are used for the proposed model and its Chronos ablation (Table 3; notebook cell "REVISION C10") and for the LSTM and 1D-CNN baselines (Table 2; `analysis/baseline_seeds/`). XGBoost (histogram method, no subsampling) and ridge regression are deterministic. The remaining ablations, Table 4 and the per-battery and life-stage analyses are single runs; the single unseeded run of the first version (`weights/best_v3_final.pt`) is used where its weights are analysed (Table 4, Tables A.1–A.4, XAI).
+- Grouped 5-fold cross-validation (Table A.5): the 77 cells are permuted with NumPy `default_rng(0)` and split into five folds (fold lists in `analysis/feature_cv/results.json`).
 - Battery-level bootstrap: 2,000 resamples of the 13 test cells, NumPy `default_rng(0)`.
 
 ## Contents
@@ -35,17 +37,20 @@ The dataset is not redistributed here. Download it and point `HUST_DATA` to the 
 | `results/test_meta.npz` | Cell id, cycle number, true SOH and RUL for each of the 25,148 test cycles. |
 | `results/labels_train_test.npz` | Training and test labels (used by the reference predictors). |
 | `results/xai/xai_local.npz` | Signed attributions (N × task × region × feature) for the main 200-cycle sample and the stratified 208-cycle sample. |
-| `analysis/` | Scripts for the revision analyses (below). |
+| `results/baseline_seeds/` | LSTM and 1D-CNN with seeds 0–2: `C11_runs.csv` and per-run test predictions (Table 2). |
+| `analysis/` | Analysis scripts (below). Each subfolder keeps its script together with the results it produced. |
 
 ## Reproducing the revision analyses (CPU, no GPU needed)
 
 ```bash
 pip install -r requirements.txt
-python analysis/revision_analysis.py   # Table 2 CIs + reference predictors, Table 3, Appendix A (Tables A1-A3)
-python analysis/xai_summary.py         # Tables 5-6 shares, Fig. 4 example cycles
+python analysis/revision_analysis.py          # Table 2 CIs + reference predictors, Table 3, Appendix A (Tables A.1-A.3)
+python analysis/xai_summary.py                # Tables 5-6 shares, Fig. 4 example cycles
+python analysis/rul_metrics/rul_metrics.py    # Table A.4 (add "$HUST_DATA" for the 80% facts in Section 3.2)
+python analysis/xai_checks/summarize.py "$(pwd)/analysis"   # Tables A.7-A.8 and the intervals in Section 4.5
 ```
 
-Both scripts only use the saved predictions and attributions. Their output matches the values in the paper.
+These scripts only use the saved predictions and attributions. Their output matches the values in the paper.
 
 To recompute from raw data (requires the HUST download and the `amazon/chronos-t5-tiny` checkpoint from Hugging Face):
 
@@ -53,7 +58,33 @@ To recompute from raw data (requires the HUST download and the `amazon/chronos-t
 export HUST_DATA=/path/to/nsc7hnsg4s-2/our_data/our_data
 python analysis/make_labels.py "$HUST_DATA"   # results/labels_train_test.npz
 python analysis/run_xai_samples.py            # results/xai/xai_local.npz (about 5 min on CPU)
+
+# additional analyses (CPU); each writes its results next to the script
+python analysis/xgb_vi_features/xgb_vi_rich.py "$HUST_DATA"     # Table 4, XGBoost with 53 voltage/current features (~3 min)
+python analysis/feature_cv/feature_cv.py "$HUST_DATA"            # Table 2 ridge row, Table A.5 grouped 5-fold CV (~10 min)
+python analysis/protocol_checks/protocols.py "$HUST_DATA"        # Table A.6, discharge protocol of each cell
+python analysis/protocol_checks/shortcut_tests.py "$HUST_DATA"   # Section 4.4 'Protocol recognition' (~7 min)
+python analysis/xai_checks/xai_checks.py "$(pwd)/analysis" "$HUST_DATA"   # Section 4.5, Tables A.7-A.8 (~40 min)
 ```
+
+`analysis/baseline_seeds/baseline_seeds_kaggle.py` is a self-contained Kaggle cell (GPU) that trains the LSTM and 1D-CNN with seeds 0–2; its outputs are in `results/baseline_seeds/`.
+
+## Where each result in the paper comes from
+
+| Paper | Source |
+|---|---|
+| Table 2 (proposed, XGBoost, reference predictors) | notebook cells 27, 34, 172; `analysis/revision_analysis.py` |
+| Table 2 (LSTM, 1D-CNN, 3 seeds) | `analysis/baseline_seeds/`, `results/baseline_seeds/C11_runs.csv` |
+| Table 2 (ridge regression) | `analysis/feature_cv/` |
+| Table 3, Fig. 1 | notebook cell 172, `results/seed_ablation/` |
+| Table 4 | notebook cells 164–168; richer-feature row: `analysis/xgb_vi_features/` |
+| Section 4.4 protocol checks, Table A.6 | `analysis/protocol_checks/` |
+| Tables 5–8, Figs. 2–4 | notebook cells 169–170, `analysis/run_xai_samples.py`, `analysis/xai_summary.py` |
+| Section 4.5 stratified faithfulness, full-model occlusion, intervals; Tables A.7–A.8 | `analysis/xai_checks/` |
+| Table 9, Fig. 5 | notebook cell 171 |
+| Tables A.1–A.3 | `analysis/revision_analysis.py` |
+| Table A.4 | `analysis/rul_metrics/` |
+| Table A.5 | `analysis/feature_cv/` |
 
 `analysis/common.py` rebuilds the model and the default Chronos tokenizer (MeanScaleUniformBins: mean-absolute scaling, 4,093 bins in [−15, 15], EOS appended and its embedding dropped). With `weights/best_v3_final.pt` it reproduces the saved predictions to within 1e-5 % SOH and 0.01 cycles RUL.
 
@@ -64,7 +95,7 @@ python analysis/run_xai_samples.py            # results/xai/xai_local.npz (about
 | 98–108 | Data preparation: 256-point resampling, battery-level split (Step 20), normalization (Steps 21–24) |
 | 20 | Kaggle session setup (load Chronos-T5-Tiny, paths) |
 | 26 | Precompute frozen Chronos embeddings of the capacity curve |
-| 27 | Train the proposed model (v3) |
+| 27 | Train the proposed model |
 | 29–31 | Original XAI and figures |
 | 32–34 | LSTM, 1D-CNN and XGBoost baselines |
 | 35–37 | Ablations: no Chronos, no raw features, single-task |
@@ -78,4 +109,4 @@ Cells 55–97 and 111–162 are earlier development steps (Colab), kept for comp
 
 ## Environment
 
-Training: Kaggle, NVIDIA Tesla T4, PyTorch, `chronos-forecasting`, XGBoost. The analysis scripts were checked with Python 3.13, PyTorch 2.11 (CPU), NumPy 2.3, pandas 3.0 and transformers 5.6.
+Training: Kaggle, NVIDIA Tesla T4, PyTorch, `chronos-forecasting`, XGBoost. The analysis scripts were checked with Python 3.13, PyTorch 2.11 (CPU), NumPy 2.3, pandas 3.0 and transformers 5.6; the additional analyses were run with Python 3.11, scikit-learn 1.9 and XGBoost 3.2.

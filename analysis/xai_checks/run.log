@@ -1,0 +1,31 @@
+start
+imported
+loading 0 1-1 3s
+loading 10 2-4 31s
+loading 20 3-8 55s
+loading 30 6-3 78s
+loading 40 7-7 102s
+loading 50 9-3 126s
+train loaded 132s
+Loading weights:   0%|          | 0/89 [00:00<?, ?it/s]Loading weights: 100%|##########| 89/89 [00:00<00:00, 4947.69it/s]
+main 20 204s
+main 40 265s
+main 60 330s
+main 80 395s
+main 100 461s
+main 120 527s
+main 140 594s
+main 160 660s
+main 180 725s
+main 200 791s
+strat 20 888s
+strat 40 953s
+strat 60 1019s
+strat 80 1084s
+strat 100 1151s
+strat 120 1435s
+strat 140 1867s
+strat 160 2187s
+strat 180 2263s
+strat 200 2335s
+done 2365s

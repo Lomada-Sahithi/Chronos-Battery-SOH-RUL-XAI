@@ -1,0 +1,7 @@
+built {'current_only': (146122, 26), 'step_positions': (146122, 3), 'protocol_only': (146122, 3)} 331s
+current_only {'SOH': (0.471, 3.75, 0.377, 0.125), 'RUL': (0.372, 327.83, 0.292, 0.166)}
+step_positions {'SOH': (0.068, 5.29, 0.26, 0.197), 'RUL': (-0.094, 401.3, 0.159, 0.191)}
+protocol_only {'SOH': (-0.001, 6.19, -0.02, 0.012), 'RUL': (-0.014, 506.84, -0.074, 0.025)}
+lifetime LOO {'XGBoost_R2': -0.8567281632299306, 'Ridge_R2': 0.053464530776142105, 'life_min': 1142.0, 'life_max': 2689.0}
+corr step3 position vs SOH -0.8206335611816334 n 73866
+done 381s
