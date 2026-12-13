@@ -29,8 +29,9 @@ The dataset is not redistributed here. Download it and point `HUST_DATA` to the 
 | Path | What it is |
 |---|---|
 | `notebooks/battery_tsfm_hust_kaggle.ipynb` | Full Kaggle notebook as run (Tesla T4). Cells are kept in their original, partly non-linear order; see the cell map below. |
+| `notebooks/baseline_seeds_kaggle.ipynb` | Separate one-cell Kaggle notebook (Tesla T4) that trained the LSTM and 1D-CNN with seeds 0–2 for Table 2; same code as `analysis/baseline_seeds/baseline_seeds_kaggle.py`. Its run log is `results/baseline_seeds/kaggle_run.log`. |
 | `weights/best_v3_final.pt` | Proposed model (originally reported run; SOH R² 0.911, RUL R² 0.881). |
-| `weights/best_lstm_model.pt`, `best_cnn_model.pt` | LSTM and 1D-CNN baselines. |
+| `weights/best_lstm_model.pt`, `best_cnn_model.pt` | LSTM and 1D-CNN baselines from the first single run (used for Table 9, Fig. 5 and Tables A.1–A.4). The seeded runs of Table 2 saved predictions only. |
 | `weights/ablation_*.pt` | Ablations: no Chronos, no raw features, SOH-only and RUL-only. |
 | `results/predictions/*.npz` | Test-set predictions (`soh_pred`, `soh_true`, `rul_pred`, `rul_true`) for every model and ablation, in the order of `results/test_meta.npz`. XGBoost weights were not saved; its predictions are included. |
 | `results/seed_ablation/` | `C10_runs.csv` (all 9 runs) and per-run predictions. The predictions file for `full_pretrained` seed 0 was not saved, but its metrics are in the CSV. |
@@ -74,7 +75,7 @@ python analysis/xai_checks/xai_checks.py "$(pwd)/analysis" "$HUST_DATA"   # Sect
 | Paper | Source |
 |---|---|
 | Table 2 (proposed, XGBoost, reference predictors) | notebook cells 27, 34, 172; `analysis/revision_analysis.py` |
-| Table 2 (LSTM, 1D-CNN, 3 seeds) | `analysis/baseline_seeds/`, `results/baseline_seeds/C11_runs.csv` |
+| Table 2 (LSTM, 1D-CNN, 3 seeds) | `notebooks/baseline_seeds_kaggle.ipynb`, `results/baseline_seeds/C11_runs.csv` |
 | Table 2 (ridge regression) | `analysis/feature_cv/` |
 | Table 3, Fig. 1 | notebook cell 172, `results/seed_ablation/` |
 | Table 4 | notebook cells 164–168; richer-feature row: `analysis/xgb_vi_features/` |

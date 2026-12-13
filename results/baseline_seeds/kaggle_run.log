@@ -1,0 +1,36 @@
+[{"stream_name":"stderr","time":5.8480139,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.8480510169999995,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.623604074,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.623630433,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.623635466,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.62363976,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.158646911,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.15867375,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.158678138,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.158681793,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.234014324,"data":"HUST data: /kaggle/input/datasets/lsahithi/hust-dataset | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":311.77917878,"data":"{'train': (97983, 256, 4), 'val': (22991, 256, 4), 'test': (25148, 256, 4)} built in 298s\n"}
+,{"stream_name":"stdout","time":541.559229568,"data":"LSTM seed 0: SOH R2=0.9166 MAE=1.483 | RUL R2=0.9010 MAE=144.65 | 3.7 min\n"}
+,{"stream_name":"stdout","time":769.388856742,"data":"LSTM seed 1: SOH R2=0.9208 MAE=1.451 | RUL R2=0.8992 MAE=144.95 | 3.8 min\n"}
+,{"stream_name":"stdout","time":996.671112882,"data":"LSTM seed 2: SOH R2=0.9285 MAE=1.398 | RUL R2=0.9121 MAE=131.81 | 3.8 min\n"}
+,{"stream_name":"stdout","time":1041.100421205,"data":"1D-CNN seed 0: SOH R2=0.8961 MAE=1.645 | RUL R2=0.8790 MAE=153.98 | 0.7 min\n"}
+,{"stream_name":"stdout","time":1085.052858044,"data":"1D-CNN seed 1: SOH R2=0.9006 MAE=1.575 | RUL R2=0.8832 MAE=149.52 | 0.7 min\n"}
+,{"stream_name":"stdout","time":1128.863733918,"data":"1D-CNN seed 2: SOH R2=0.9037 MAE=1.576 | RUL R2=0.8759 MAE=157.36 | 0.7 min\n"}
+,{"stream_name":"stdout","time":1129.041696609,"data":"\n"}
+,{"stream_name":"stdout","time":1129.041728282,"data":"=== mean ± SD over seeds 0, 1, 2 ===\n"}
+,{"stream_name":"stdout","time":1129.041734221,"data":"        SOH_R2         SOH_MAE          RUL_R2           RUL_MAE        \n"}
+,{"stream_name":"stdout","time":1129.041738673,"data":"          mean     std    mean     std    mean     std      mean     std\n"}
+,{"stream_name":"stdout","time":1129.04174298,"data":"model                                                                   \n"}
+,{"stream_name":"stdout","time":1129.041747211,"data":"1D-CNN  0.9002  0.0038  1.5988  0.0401  0.8794  0.0037  153.6176  3.9342\n"}
+,{"stream_name":"stdout","time":1129.041751318,"data":"LSTM    0.9220  0.0060  1.4441  0.0432  0.9041  0.0070  140.4699  7.5011\n"}
+,{"stream_name":"stdout","time":1129.041755438,"data":"\n"}
+,{"stream_name":"stdout","time":1129.041759426,"data":"Saved to /kaggle/working/REVISION/C11: C11_runs.csv + pred_*.npz  — download the REVISION/C11 folder from the Output tab.\n"}
+,{"stream_name":"stderr","time":1134.277819355,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1134.277858022,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1134.411676883,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1134.411698734,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1135.123013477,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1135.192016638,"data":"[NbConvertApp] Writing 12510 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1137.653376765,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1138.174016546,"data":"[NbConvertApp] Writing 331498 bytes to __results__.html\n"}
+]
