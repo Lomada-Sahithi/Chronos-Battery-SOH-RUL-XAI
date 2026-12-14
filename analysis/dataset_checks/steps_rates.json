@@ -1,0 +1,19 @@
+{
+ "steps_cycle_min_med_max": [
+  2,
+  4.0,
+  4
+ ],
+ "steps_hist": [
+  0,
+  0,
+  17437,
+  54819,
+  73866
+ ],
+ "cell_median_rate_min_med_max": [
+  1.47,
+  2.37,
+  3.5
+ ]
+}
