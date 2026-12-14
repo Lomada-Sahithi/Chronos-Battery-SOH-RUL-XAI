@@ -122,6 +122,7 @@ The second revision added a voltage–current comparison with seeds, a Chronos a
 |---|---|
 | `notebooks/validation_seeds_kaggle.ipynb` | Kaggle notebook (Tesla T4), same code as `analysis/validation_seeds/kaggle_cell_C12.py`. Voltage–current setting (Chronos on the voltage curve, raw branch on current and voltage) for the proposed framework, LSTM and 1D-CNN, seeds 0–2; Chronos-only model on the capacity curve, seeds 0–2. Run log: `results/validation_seeds/kaggle_run.log`. |
 | `notebooks/vi_chronos_ablation_kaggle.ipynb` | Kaggle notebook (Tesla T4), same code as `analysis/vi_chronos_ablation/kaggle_cell_C12b.py`. Voltage–current setting without Chronos features and with a randomly initialized Chronos encoder (`torch.manual_seed(123)`), seeds 0–2. Run log: `results/vi_chronos_ablation/kaggle_run.log`. |
+| `notebooks/multitask_vs_singletask_kaggle.ipynb` | Kaggle notebook (Tesla T4), same code as `analysis/multitask/kaggle_cell_C17.py`: full model (multi-task) and SOH-only / RUL-only variants (loss and early stopping on one task), full input, seeds 0–2, identical code. Per-run metrics and predictions in `results/multitask/`, weights in `weights/multitask_seeds/`; `analysis/multitask/analyze_C17.py <results/multitask>` gives the paired bootstrap (`C17_results.json`; Table 4 lower part, Table A.9). Note: run it on a folder that also contains `test_meta.npz`. |
 | `results/validation_seeds/`, `results/vi_chronos_ablation/` | `C12_runs.csv` / `C12b_runs.csv` (per-run metrics and epochs) and per-run test predictions, in the order of `results/test_meta.npz`. |
 | `weights/vi_seeds/` | Weights of every seeded run in the two notebooks above. |
 | `analysis/xai_crossmodel/` | Training-donor occlusion (same 10 donors) for the proposed model, LSTM and 1D-CNN on the stratified 208-cycle sample with cluster-bootstrap CIs (`xai_crossmodel_strat.py`, results `.json`/`.npz`); `shares_ci_xai_local.json` gives bootstrap CIs for `results/xai/xai_local.npz`. |
@@ -136,10 +137,10 @@ The analysis scripts of this revision were run on the authors' working folder, w
 |---|---|
 | Table 2 (full input) | `results/seed_ablation/`, `results/baseline_seeds/`, `analysis/feature_cv/`, `analysis/revision_analysis.py`; CIs and paired tests `analysis/stats/` |
 | Table 3, Fig. 3 (voltage–current setting) | `results/validation_seeds/`, `results/vi_chronos_ablation/`, `analysis/xgb_vi_features/`; paired tests `analysis/stats/` |
-| Table 4, Fig. 4 (ablation, incl. Chronos only) | `results/seed_ablation/`, `results/validation_seeds/` (E3), notebook cells 35–37 |
+| Table 4, Fig. 4 (ablation, incl. Chronos only and multi-task vs single-task) | `results/seed_ablation/`, `results/validation_seeds/` (E3), `results/multitask/`, notebook cells 35–36 |
 | Table 5 (partial windows) | notebook cells 164–168 |
 | Tables 6–7, Figs. 5–7 (XAI) | `results/xai/xai_local.npz`, `analysis/xai_crossmodel/shares_ci_xai_local.json` |
 | Tables 8–9 (attribution methods, deletion/insertion) | `analysis/xai_checks/` |
 | Table 10, Fig. 8 (cross-model XAI) | `analysis/xai_crossmodel/` |
 | Tables A.1–A.8 | as in the map above (`analysis/revision_analysis.py`, `rul_metrics/`, `feature_cv/`, `protocol_checks/`, `xai_checks/`) |
-| Table A.9 (paired tests) | `analysis/stats/paired_bootstrap.json` |
+| Table A.9 (paired tests) | `analysis/stats/paired_bootstrap.json`, `analysis/multitask/C17_results.json` |

@@ -1,0 +1,62 @@
+[{"stream_name":"stderr","time":8.426049755,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.426086018,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.426094845,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.426097519,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.029113051,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.029145139,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.029149796,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.029157899,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":44.302878314,"data":"HUST data: /kaggle/input/datasets/lsahithi/hust-dataset | GPU: Tesla T4\n"}
+,{"stream_name":"stderr","time":44.619599667,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":44.619627817,"data":"\n"}
+,{"stream_name":"stderr","time":44.619634907,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":44.658458319,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":44.658480807,"data":"\n"}
+,{"stream_name":"stderr","time":44.658485799,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":251.254146833,"data":" train: (97983, 256, 4)\n"}
+,{"stream_name":"stdout","time":298.304233098,"data":" val: (22991, 256, 4)\n"}
+,{"stream_name":"stdout","time":348.77765172,"data":" test: (25148, 256, 4)\n"}
+,{"stream_name":"stdout","time":348.788453595,"data":"Data built in 302s\n"}
+,{"stream_name":"stdout","time":470.472902914,"data":"   CAP/train: encoded (423s)\n"}
+,{"stream_name":"stdout","time":502.960520349,"data":"   CAP/val: encoded (456s)\n"}
+,{"stream_name":"stdout","time":531.765558767,"data":"   CAP/test: encoded (485s)\n"}
+,{"stream_name":"stdout","time":1112.045300113,"data":"MT_full      MultiTask      seed 0 | SOH R2=0.8815 MAE=1.765 | RUL R2=0.8718 MAE=167.16 | 15 ep | 9.7 min\n"}
+,{"stream_name":"stdout","time":1675.540942732,"data":"MT_full      SOHonly        seed 0 | SOH R2=0.8499 MAE=1.925 | RUL R2=-0.0500 MAE=521.08 | 16 ep | 9.4 min\n"}
+,{"stream_name":"stdout","time":2202.608742949,"data":"MT_full      RULonly        seed 0 | SOH R2=-0.5388 MAE=7.523 | RUL R2=0.8068 MAE=196.04 | 15 ep | 8.8 min\n"}
+,{"stream_name":"stdout","time":2902.267618683,"data":"MT_full      MultiTask      seed 1 | SOH R2=0.8931 MAE=1.524 | RUL R2=0.8475 MAE=179.94 | 20 ep | 11.7 min\n"}
+,{"stream_name":"stdout","time":3152.468685021,"data":"MT_full      SOHonly        seed 1 | SOH R2=0.8022 MAE=2.384 | RUL R2=-0.0898 MAE=496.47 | 7 ep | 4.2 min\n"}
+,{"stream_name":"stdout","time":3540.323890781,"data":"MT_full      RULonly        seed 1 | SOH R2=-0.2423 MAE=7.073 | RUL R2=0.8307 MAE=190.08 | 11 ep | 6.5 min\n"}
+,{"stream_name":"stdout","time":4035.504036333,"data":"MT_full      MultiTask      seed 2 | SOH R2=0.8401 MAE=2.272 | RUL R2=0.8078 MAE=201.91 | 14 ep | 8.3 min\n"}
+,{"stream_name":"stdout","time":4712.280900248,"data":"MT_full      SOHonly        seed 2 | SOH R2=0.8804 MAE=1.839 | RUL R2=-1.4395 MAE=804.83 | 19 ep | 11.3 min\n"}
+,{"stream_name":"stdout","time":5213.746193556,"data":"MT_full      RULonly        seed 2 | SOH R2=-0.4897 MAE=7.591 | RUL R2=0.7891 MAE=198.78 | 14 ep | 8.3 min\n"}
+,{"stream_name":"stdout","time":5213.80088198,"data":"\n"}
+,{"stream_name":"stdout","time":5213.800907085,"data":"=== ALL RUNS ===\n"}
+,{"stream_name":"stdout","time":5213.800912421,"data":"experiment     model seed  SOH_R2  SOH_MAE  SOH_RMSE  RUL_R2  RUL_MAE  RUL_RMSE  epochs  minutes\n"}
+,{"stream_name":"stdout","time":5213.800917007,"data":"   MT_full MultiTask    0  0.8815   1.7647    2.5217  0.8718 167.1592  212.1891    15.0      9.7\n"}
+,{"stream_name":"stdout","time":5213.800922937,"data":"   MT_full   SOHonly    0  0.8499   1.9249    2.8389 -0.0500 521.0759  607.3495    16.0      9.4\n"}
+,{"stream_name":"stdout","time":5213.800932233,"data":"   MT_full   RULonly    0 -0.5388   7.5226    9.0884  0.8068 196.0365  260.5068    15.0      8.8\n"}
+,{"stream_name":"stdout","time":5213.80093553,"data":"   MT_full MultiTask    1  0.8931   1.5244    2.3956  0.8475 179.9402  231.4567    20.0     11.7\n"}
+,{"stream_name":"stdout","time":5213.800938601,"data":"   MT_full   SOHonly    1  0.8022   2.3844    3.2587 -0.0898 496.4651  618.7614     7.0      4.2\n"}
+,{"stream_name":"stdout","time":5213.800941538,"data":"   MT_full   RULonly    1 -0.2423   7.0732    8.1659  0.8307 190.0783  243.9026    11.0      6.5\n"}
+,{"stream_name":"stdout","time":5213.800945527,"data":"   MT_full MultiTask    2  0.8401   2.2719    2.9296  0.8078 201.9137  259.8161    14.0      8.3\n"}
+,{"stream_name":"stdout","time":5213.800950027,"data":"   MT_full   SOHonly    2  0.8804   1.8389    2.5343 -1.4395 804.8309  925.7580    19.0     11.3\n"}
+,{"stream_name":"stdout","time":5213.800953455,"data":"   MT_full   RULonly    2 -0.4897   7.5915    8.9424  0.7891 198.7778  272.1638    14.0      8.3\n"}
+,{"stream_name":"stdout","time":5213.800956529,"data":"\n"}
+,{"stream_name":"stdout","time":5213.800959391,"data":"=== MEAN ± SD OVER SEEDS ===\n"}
+,{"stream_name":"stdout","time":5213.800969182,"data":"                      SOH_R2         SOH_MAE          RUL_R2           RUL_MAE          \n"}
+,{"stream_name":"stdout","time":5213.800972145,"data":"                        mean     std    mean     std    mean     std      mean       std\n"}
+,{"stream_name":"stdout","time":5213.800974948,"data":"experiment model                                                                        \n"}
+,{"stream_name":"stdout","time":5213.800977743,"data":"MT_full    MultiTask  0.8716  0.0279  1.8536  0.3816  0.8424  0.0323  183.0044   17.5787\n"}
+,{"stream_name":"stdout","time":5213.800980555,"data":"           RULonly   -0.4236  0.1590  7.3957  0.2815  0.8089  0.0208  194.9642    4.4478\n"}
+,{"stream_name":"stdout","time":5213.800983829,"data":"           SOHonly    0.8441  0.0394  2.0494  0.2933 -0.5265  0.7910  607.4573  171.3729\n"}
+,{"stream_name":"stdout","time":5213.800986674,"data":"\n"}
+,{"stream_name":"stdout","time":5213.800989275,"data":"C17 COMPLETE\n"}
+,{"stream_name":"stderr","time":5219.523541314,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5219.523567898,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5219.740552113,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5219.740579072,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5220.765968892,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5220.850285594,"data":"[NbConvertApp] Writing 81358 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5223.340623596,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5224.080435256,"data":"[NbConvertApp] Writing 431191 bytes to __results__.html\n"}
+]
