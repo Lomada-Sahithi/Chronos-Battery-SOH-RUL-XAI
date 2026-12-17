@@ -44,7 +44,7 @@ save(fig, 1)
 b = pickle.load(open(os.path.join(HUST, "4-5.pkl"), "rb"))["4-5"]
 cols = ["Current (mA)", "Voltage (V)", "Capacity (mAh)", "Time (s)"]
 cyc = sorted(b["data"].keys()); picks = [cyc[1], cyc[len(cyc) // 2], cyc[-2]]
-fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.4))
+fig, axs = plt.subplots(1, 3, figsize=(4313 / 600, 2.3))
 for k, c in enumerate(picks):
     df = b["data"][c]; d = df[df["Status"].astype(str).str.lower().str.contains("discharge")]
     t = d["Time (s)"].values - d["Time (s)"].values[0]; soh = min(float(b["dq"][c]) / float(b["dq"][1]) * 100, 100)
@@ -54,14 +54,16 @@ for k, c in enumerate(picks):
     n = len(d); xn = np.linspace(0, 1, 256); axs[2].plot(xn * 255, np.interp(xn, np.linspace(0, 1, n), -d["Current (mA)"].values / 1000), color=col, lw=1)
 axs[0].set(xlabel="Time since discharge start (s)", ylabel="Discharge current (A)"); axs[1].set(xlabel="Time since discharge start (s)", ylabel="Voltage (V)")
 axs[2].set(xlabel="Resampled time step (of 256)", ylabel="Discharge current (A)")
-axs[0].legend(fontsize=6.5, frameon=False, loc="lower left")
+# shared legend above the panels, so it cannot overlap the curves
+fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=3, fontsize=7.5, frameon=False)
 for a, l in zip(axs, "abc"): a.set_title(f"({l})", loc="left", fontsize=9)
-fig.tight_layout(); save(fig, 2)
+fig.tight_layout(rect=(0, 0, 1, 0.93))
+fig.savefig(os.path.join(OUT, "Figure_2.pdf")); fig.savefig(os.path.join(OUT, "Figure_2.png"), dpi=600); plt.close(fig)
 
 # ---------- Fig 3: seed ablation (no truncated axis; points + mean ± SD) ----------
 df = pd.read_csv(os.path.join(RES, "C10", "C10_runs.csv"))
 extra = os.path.join(RES, "C12_validation_seeds", "out", "C12_runs.csv")
-V = [("full_pretrained", "Full model\n(pretrained\nChronos)"), ("no_chronos", "Without\nChronos"), ("random_init_chronos", "Random-init\nChronos")]
+V = [("full_pretrained", "Full model\n(pretrained\nChronos)"), ("no_chronos", "Without\nChronos"), ("random_init_chronos", "Random-\ninit\nChronos")]
 rows = {v: df[df.variant == v] for v, _ in V}
 if os.path.exists(extra):
     e = pd.read_csv(extra); e = e[e.experiment == "E3_ChrOnly"]
@@ -107,7 +109,7 @@ for a, (t, tn) in zip(axs, [(0, "SOH"), (1, "RUL")]):
         x = np.arange(8) + (j - 0.5) * 0.38
         a.bar(x, s, 0.38, color=col, label=lab); a.errorbar(x, s, yerr=[s - lo, hi - s], fmt="none", ecolor="black", lw=0.7, capsize=1.5)
     a.set_xticks(range(8)); a.set_xticklabels([f"R{i+1}" for i in range(8)]); a.set_title(tn); a.set_xlabel("Temporal region (32 time steps each)")
-axs[0].set_ylabel("Share of temporal attribution (%)"); axs[0].legend(fontsize=6.5, frameon=False)
+axs[0].set_ylabel("Share of temporal attribution (%)"); axs[1].legend(fontsize=6.5, frameon=False, loc="upper right")
 fig.tight_layout(); save(fig, 5)
 
 # ---------- Fig 6: individual cycles (units on colour bars) ----------

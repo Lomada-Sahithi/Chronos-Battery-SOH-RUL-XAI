@@ -35,7 +35,7 @@ for a, (mt, tn, xv) in zip(axs, [("SOH_R2", "SOH", 0.894), ("RUL_R2", "RUL", 0.8
         y = vi[vi.model == m][mt].values
         a.scatter(np.full(len(y), k), y, s=14, color="#555555", zorder=3)
         a.errorbar(k + 0.2, y.mean(), yerr=y.std(ddof=1), fmt="s", color="#1f4e79", ms=5, capsize=3, lw=1)
-    a.axhline(xv, color="#c00000", ls="--", lw=1); a.text(len(order) - 0.5, xv + 0.015, "XGBoost, 53 V/I features", color="#c00000", fontsize=6.5, ha="right")
+    a.axhline(xv, color="#c00000", ls="--", lw=1); a.text(0.98, xv + 0.015, "XGBoost, 53 V/I features", color="#c00000", fontsize=6.5, ha="right", transform=a.get_yaxis_transform())
     a.set_xticks(range(len(order))); a.set_xticklabels([lab[m] for m in order], fontsize=6.5); a.set_ylabel(f"Test {tn} R²"); a.set_title(tn)
     a.set_ylim(0, 1); a.grid(axis="y", alpha=0.3)
 fig.tight_layout(); save(fig, 8)
